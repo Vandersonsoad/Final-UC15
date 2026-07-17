@@ -45,14 +45,7 @@ public class Produto extends javax.swing.JFrame {
         logger.log(java.util.logging.Level.SEVERE, "Erro ao carregar fornecedores no combo", e);
     }
     }
-        
-    
-    private void limparCampos() {
-    txtnome.setText("");
-    txtcusto.setText("");
-    txtvenda.setText("");
-    txtestoque.setText("");}
-    
+   
     
     // Método para buscar os produtos do banco e desenhar na tabela (jTable1)
     private void preencherTabela() {
@@ -89,6 +82,15 @@ public class Produto extends javax.swing.JFrame {
         logger.log(java.util.logging.Level.SEVERE, "Erro ao preencher tabela de produtos", e);
     }
     }
+        private void limparCampos() {
+    txtnome.setText("");
+    txtcusto.setText("");
+    txtvenda.setText("");
+    txtestoque.setText("");}
+
+        
+        
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -269,14 +271,7 @@ public class Produto extends javax.swing.JFrame {
             pDao.salvar(produto);
             
             javax.swing.JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!");
-            
-            // Limpeza e Atualização
-            txtnome.setText("");
-            txtcusto.setText("");
-            txtvenda.setText("");
-            txtestoque.setText("");
-            txtnome.requestFocus();
-            
+          
             preencherTabela(); // Atualiza a tabela com o novo produto inserido!
             
         } catch (NumberFormatException e) {
@@ -297,7 +292,7 @@ public class Produto extends javax.swing.JFrame {
         return;
     }
     
-   
+    
     int confirmacao = javax.swing.JOptionPane.showConfirmDialog(
         this, 
         "Tem certeza de que deseja excluir este produto?", 
@@ -326,6 +321,7 @@ public class Produto extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao tentar excluir: " + e.getMessage());
         }
     }
+    
     }//GEN-LAST:event_btnexcluirpActionPerformed
 
     /**
